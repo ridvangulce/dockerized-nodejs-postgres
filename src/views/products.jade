@@ -1,0 +1,24 @@
+extends layout
+
+block content
+  div.d-flex.justify-content-between.align-items-center.mb-4
+    h1.text-primary Ürün Listesi
+  div.card.shadow-sm
+    div.card-body
+      table.table.table-hover
+        thead.table-dark
+          tr
+            th ID
+            th Ürün Adı
+            th Fiyat
+            th Kayıt Tarihi
+        tbody
+          each product in data
+            tr
+              td= product.id
+              td.fw-bold= product.name
+              td #{product.price} TL
+              td= new Date(product.created_at).toLocaleDateString('tr-TR',{ weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })
+          else
+            tr
+              td.text-center(colspan="4") Hiç ürün bulunamadı.
